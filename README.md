@@ -1,162 +1,204 @@
-🌐 AETHER
-AI-Enabled Tactical Hub for Emergency Resilience
+# AETHER
 
-Transforming logistics from reactive systems into proactive, intelligent command centers.
+AETHER is an AI-enabled tactical logistics hub for emergency resilience. It turns fleet operations from a reactive workflow into a proactive command center with live route simulation, disruption detection, AI-assisted rerouting, shipment tracking, and ESG analytics.
 
-🚀 Vision
-🔄 From Reactive → Proactive
+## What It Does
 
-Traditional logistics systems react after disruptions occur, leading to:
+- Tracks simulated fleet vehicles on an interactive map
+- Uses OSRM route geometry for road-aligned vehicle movement
+- Simulates traffic, weather disruption, cold-chain risk, and rerouting decisions
+- Provides a tactical AI co-pilot for route and risk recommendations
+- Manages shipments with statuses, invoices, cargo details, origins, and destinations
+- Shows notifications for delays, deliveries, and operational events
+- Tracks analytics such as delivery rate, fleet risk, and CO2 output
+- Supports demo authentication for admin, fleet manager, and driver users
+- Includes an optional Gemini-powered AI agent for logistics questions
+- Includes a separate nested logistics hub app in `logistics-hub-main`
 
-Delayed decisions
-Supply chain failures
-Lack of real-time intelligence
+## Tech Stack
 
-👉 AETHER changes this paradigm
+Main app:
 
-It introduces a multi-agent AI command center that:
+- React 19
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router
+- Leaflet and React Leaflet
+- Recharts
+- Lucide React
+- Supabase client
+- Google Gemini SDK
 
-Detects disruptions in real time
-Predicts risks before failure
-Enables instant, intelligent rerouting
-❗ Problem Statement
-No real-time disruption awareness
-Manual decision-making delays
-No AI-driven optimization
-Poor sustainability tracking
-💡 AETHER Solution
+Backend:
 
-AETHER is a proactive logistics intelligence platform powered by:
+- Node.js
+- Express
+- CORS
+- JSON-backed demo fleet data
 
-Real-time routing intelligence
-Live disruption simulation
-Multi-agent AI reasoning
-✨ Core Innovation
-🗺️ Tactical Command Hub
-Real-time fleet tracking using GPS interpolation
-Route mapping via Open Source Routing Machine (OSRM)
-High-precision highway-aligned vehicle movement
-🌪️ Dynamic Crisis Simulation
-Simulates:
-Floods
-Storms
-Route disruptions
-Instantly detects impact on:
-Medical shipments
-Cold-chain logistics
-Critical deliveries
-🧠 Multi-Agent AI Architecture
+Nested logistics hub:
 
-AETHER introduces three specialized AI agents:
+- React
+- TypeScript
+- TanStack Router / TanStack Start
+- Vite
+- Tailwind CSS
+- shadcn-style UI components
+- Cloudflare/Vite tooling
 
-🟢 Tactical AI (Emerald)
-Monitors live map
-Detects threats
-Suggests optimal reroutes
-🔵 Logistics Dispatch AI (Cyan)
-Manages fleet workflows
-Handles shipment lifecycle
-Tracks vehicle IDs & invoices
-🟣 ESG Analytics AI (Purple)
-Calculates carbon footprint
-Evaluates delivery efficiency
-Provides sustainability insights
-🧪 Technical Approach
-🏗️ Layered System Architecture
-🎨 Frontend & UI
-Built using React + Vite
-Styled with Tailwind CSS
-Glassmorphism UI for high-density visualization
-🗺️ Geospatial Layer
-Interactive maps using Leaflet + React-Leaflet
-Route optimization via OSRM
-🧠 Intelligence Layer
-Hybrid AI system using:
-Gemini
-Grok
+## Project Structure
 
-📌 Enables:
+```text
+.
+├── backend/                 # Express API for fleet, shipments, notifications, analytics
+│   ├── data.json            # Demo fleet data
+│   ├── package.json
+│   └── server.js
+├── logistics-hub-main/      # Additional TypeScript logistics hub app
+├── public/                  # Static assets and icons
+├── src/
+│   ├── components/          # Command center, map, AI, navigation, shipment UI
+│   ├── data/                # Mock trucks, routes, traffic, and vehicle data
+│   ├── lib/                 # Auth and Supabase helpers
+│   ├── pages/               # Landing, login, shipments, analytics, reports, settings
+│   ├── services/            # AI agent service
+│   ├── App.jsx              # Main command center simulation
+│   └── main.jsx             # App routing entry point
+├── AETHER_Pitch_Deck.pptx   # Project pitch deck
+├── package.json
+└── vite.config.js
+```
 
-Context-aware reasoning
-Real-time decision-making
-Zero-hallucination responses
-🗄️ Data & Backend
-Database: PostgreSQL
-Hosted on Supabase
+## Main App Routes
 
-📌 Handles:
+| Route | Purpose |
+| --- | --- |
+| `/` | Landing page |
+| `/login` | Demo login page |
+| `/command-center` | Live tactical fleet command center |
+| `/shipments` | Shipment management |
+| `/analytics` | ESG and operational analytics |
+| `/profile` | User profile |
+| `/settings` | API, AI, and infrastructure settings |
+| `/reports` | Reporting dashboard |
+| `/dashboard` | Redirects to `/command-center` |
 
-Real-time synchronization
-Shipment state tracking
-Event storage
-⚙️ Operational Workflow
-Live Fleet Data → Simulation Engine → AI Agents → Actions & Insights
-🔄 Step-by-Step
-Ingestion
-Fleet data enters simulation engine
-Processing
-AI agents analyze live UI + data
-Action
-Rerouting suggestions generated
-ESG analytics updated
-Logistics matrix updated
-🛠️ Implementation Plan
-📌 Phase 1: Foundation
-Supabase backend setup
-Kanban Logistics Matrix:
-Awaiting
-Active
-Complete
-📌 Phase 2: Simulation Engine
-Leaflet command hub
-GPS interpolation system
-📌 Phase 3: AI Agent Integration
-Deploy Emerald, Cyan, Purple agents
-Enable automated reasoning
-📌 Phase 4: Analytics & Reporting
-ESG dashboard (Recharts)
-Export:
-CSV
-PDF reports
-⚠️ Challenges
-🔄 Real-Time Data Sync
-Maintaining low-latency updates
-Handling high-volume simulations
-🧠 Contextual Reasoning
-Preventing AI hallucinations
-Ensuring decisions are grounded in real-time data
-🔮 Future Scope
-📡 IoT Integration
-Real truck sensors:
-Temperature
-Vibration
-Cargo health
-🤖 Autonomous Dispatch
-Move from:
-AI-assisted → Fully autonomous logistics
-🔧 Predictive Maintenance
-Use ML to predict:
-Engine failures
-Refrigeration breakdowns
-🏆 Key Highlights
-🧠 Multi-Agent AI System
-🌍 Real-Time Crisis Intelligence
-🚚 Smart Fleet Optimization
-🌱 ESG-Aware Logistics
-⚡ Instant Decision Support
-🎯 Conclusion
+## Backend API
 
-AETHER is not just a dashboard — it is an intelligent command center.
+The Express backend runs on port `4000`.
 
-It enables:
+Available endpoints:
 
-Faster decisions
-Safer deliveries
-Greener logistics
-❤️ Built for Impact
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/health` | Health check |
+| `GET` | `/api/fleet` | List all fleet vehicles |
+| `GET` | `/api/fleet/:id` | Get one fleet vehicle |
+| `POST` | `/api/disrupt` | Simulate a disruption |
+| `POST` | `/api/reroute` | Accept AI reroute |
+| `POST` | `/api/reset` | Reset fleet demo data |
+| `GET` | `/api/shipments` | List shipments |
+| `GET` | `/api/shipments/:id` | Get one shipment |
+| `POST` | `/api/shipments` | Create shipment |
+| `PUT` | `/api/shipments/:id` | Update shipment |
+| `DELETE` | `/api/shipments/:id` | Delete shipment |
+| `GET` | `/api/notifications` | List notifications |
+| `PUT` | `/api/notifications/read-all` | Mark notifications as read |
+| `DELETE` | `/api/notifications/:id` | Delete notification |
+| `GET` | `/api/analytics/summary` | Operational summary metrics |
 
-Making global supply chains:
+## Getting Started
 
-Smarter 🧠
-Resilient ⚡
-Sustainable 🌱
+### Prerequisites
+
+- Node.js
+- npm
+
+### Install Main App
+
+```bash
+git clone https://github.com/Advaith5055/Aether.git
+cd Aether
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` file in the project root when you need Supabase or Gemini integration:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+VITE_GEMINI_API_KEY=your_gemini_api_key
+```
+
+The app can still run in demo mode without live Supabase or Gemini configuration.
+
+### Run the Frontend
+
+```bash
+npm run dev
+```
+
+### Build the Frontend
+
+```bash
+npm run build
+```
+
+### Preview the Production Build
+
+```bash
+npm run preview
+```
+
+## Run the Backend
+
+Open a second terminal:
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+The backend starts at:
+
+```text
+http://localhost:4000
+```
+
+## Demo Login
+
+The app includes demo users in `src/lib/auth.js`.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@logitrack.com` | `admin123` |
+| Fleet Manager | `manager@logitrack.com` | `manager123` |
+| Driver | `driver@logitrack.com` | `driver123` |
+
+## Nested Logistics Hub
+
+This repository also includes `logistics-hub-main`, a separate TypeScript logistics hub app.
+
+To run it:
+
+```bash
+cd logistics-hub-main
+npm install
+npm run dev
+```
+
+## Notes
+
+- `node_modules`, `.env`, logs, and build output are intentionally excluded from Git.
+- OSRM routing uses public OpenStreetMap-based route geometry.
+- The command center includes simulated fleet, traffic, disruption, and cold-chain data.
+- Gemini support is optional and requires `VITE_GEMINI_API_KEY`.
+- Supabase support is optional and uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+
+## Author
+
+Built by [Advaith5055](https://github.com/Advaith5055).
